@@ -1,0 +1,34 @@
+plugins {
+    id 'fabric-loom' version '1.6-SNAPSHOT'
+}
+
+group = 'dev.requiem'
+version = '2.0.0'
+
+base {
+    archivesName = 'RequiemFPS-Advanced-1.16.5-Fabric'
+}
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+loom {
+    mixin {
+        defaultRefmapName = 'requiemfps.refmap.json'
+    }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.16.5'
+    mappings 'net.fabricmc:yarn:1.16.5+build.10:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.14.25'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.42.0+1.16'
+    annotationProcessor 'net.fabricmc:sponge-mixin:0.13.4+mixin.0.8.5'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
